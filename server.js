@@ -7,10 +7,10 @@ const multer = require('multer');
 const cookieParser = require('cookie-parser');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-  origin: 'http://localhost:8080',
+  origin: 'https://vocab-frontend-7emd.onrender.com',
   credentials: true
 }));
 
@@ -18,9 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-const MONGO_URI =
-  process.env.MONGO_URI ||
-  'mongodb+srv://user_id:Cjzosu5Ol7RBKEp8@cluster0.o9ppe1m.mongodb.net/vocab-builder?appName=Cluster0';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://… fallback …';
 
 mongoose.connect(MONGO_URI, {
   dbName: 'vocab_builder',
@@ -83,5 +81,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
